@@ -12,7 +12,10 @@ function Hero() {
 
       <div className="relative max-w-6xl mx-auto px-6 w-full">
         <p className="text-gray-400">Hi, I'm</p>
-        <h1 className="text-7xl font-bold uppercase text-white">{profile.name}</h1>
+        <div className="flex items-center gap-2">
+  <h1 className="typing text-7xl font-bold uppercase text-white">{profile.name}</h1>
+  <span className="cursor h-16 w-1.5 bg-amber-400" />
+</div>
         <p className="mt-4 max-w-md text-xl text-gray-300">{profile.tagline}</p>
 
         <div className="mt-6 flex gap-3">
