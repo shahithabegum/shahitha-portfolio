@@ -1,6 +1,19 @@
 import { profile, navLinks } from '../data/profile'
+import { useEffect, useState } from 'react'
 
 function Navbar() {
+      const [progress, setProgress] = useState(0)
+
+      useEffect(() => {
+    const handleScroll = () => {
+      const scrolled = window.scrollY
+      const total = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(total > 0 ? scrolled / total : 0)
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
   return (
     <header className="sticky top-0 z-20 bg-[#111317] border-b border-white/10">
       <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -25,6 +38,10 @@ function Navbar() {
           </a>
         </div>
       </nav>
+      <div
+        className="h-[3px] bg-amber-400"
+        style={{ width: `${progress * 100}%` }}
+      />
     </header>
   )
 }
